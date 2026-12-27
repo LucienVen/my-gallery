@@ -1,0 +1,27 @@
+generated_images/
+.DS_Store
+.env
+preview.html
+data/
+portfolio.html
+/gallery
+
+# 本地 Git 元数据、密钥和运行产物
+/.gallery-git/
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite*
+*.db
+*.db-*
+*.log
+node_modules/
+dist/
+coverage/
+/compose.override.y*ml
+
+/output/playwright/
+
+/.gallery-private/
+*.bundle

@@ -1,0 +1,116 @@
+{
+  "base": "./images/",
+  "name": "山外",
+  "latin": "SHANWAI",
+  "about": "把旅途中遇见的山海、城市与日常，收进这本影像集。\n\n本站目前使用 AI 生成的示例作品，地点和年份为演示信息。",
+  "layout": "archive",
+  "works": [
+    {
+      "id": "coast",
+      "file": "coast.jpg",
+      "title": "海街日记",
+      "year": 2026,
+      "place": "日本 · 镰仓",
+      "category": "街头",
+      "note": "下坡走到一半，海忽然出现在两排屋顶之间。那天我们没赶上电车，却多看了一会儿海。"
+    },
+    {
+      "id": "cosmos",
+      "file": "cosmos.jpg",
+      "title": "风里的花",
+      "year": 2026,
+      "place": "日本 · 藤泽",
+      "category": "静物",
+      "note": "等风停了好久，最后还是喜欢它们被吹乱的样子。"
+    },
+    {
+      "id": "wind",
+      "file": "wind.jpg",
+      "title": "风经过的夏天",
+      "category": "人像",
+      "place": "日本 · 北海道",
+      "year": 2025,
+      "note": "她说，等夏天结束，就把头发剪短。"
+    },
+    {
+      "id": "sail",
+      "file": "sail.jpg",
+      "title": "一叶",
+      "category": "风光",
+      "place": "中国 · 大理",
+      "year": 2024,
+      "note": "看着那只小船慢慢离岸，才发觉自己已经坐了一个下午。"
+    },
+    {
+      "id": "flowers",
+      "file": "flowers.jpg",
+      "title": "午后三点",
+      "category": "静物",
+      "place": "中国 · 杭州",
+      "year": 2024,
+      "note": "阳光移到桌角的时候，屋子里只剩下钟摆的声音。"
+    },
+    {
+      "id": "train",
+      "file": "train.jpg",
+      "title": "蓝调时刻",
+      "category": "街头",
+      "place": "日本 · 东京",
+      "year": 2024,
+      "note": "回程的车快到了。想把天黑前最后那一点蓝带回家。"
+    },
+    {
+      "id": "ocean",
+      "file": "ocean.jpg",
+      "title": "潮汐",
+      "category": "风光",
+      "place": "冰岛 · 维克",
+      "year": 2025,
+      "note": "浪一遍遍退去，又把刚留下的脚印抹平。"
+    },
+    {
+      "id": "wall",
+      "file": "wall.jpg",
+      "title": "光的切面",
+      "category": "建筑",
+      "place": "西班牙 · 巴塞罗那",
+      "year": 2025,
+      "note": "沿着墙走了一圈，等一道影子落到合适的位置。"
+    },
+    {
+      "id": "leaves",
+      "file": "leaves.jpg",
+      "title": "晚秋",
+      "category": "风光",
+      "place": "日本 · 京都",
+      "year": 2023,
+      "note": "记得那天踩在落叶上的声音，比记得路更清楚。"
+    },
+    {
+      "id": "rain",
+      "file": "rain.jpg",
+      "title": "雨中行人",
+      "category": "街头",
+      "place": "中国 · 上海",
+      "year": 2024,
+      "note": "在屋檐下躲雨，隔着雨幕看人们赶路。"
+    },
+    {
+      "id": "dawn",
+      "file": "dawn.jpg",
+      "title": "山间薄雾",
+      "category": "风光",
+      "place": "中国 · 黄山",
+      "year": 2025,
+      "note": "清早出门时，雾里只看得见最近的一座山。"
+    }
+  ],
+  "revision": 1,
+  "categories": [
+    "街头",
+    "静物",
+    "人像",
+    "建筑",
+    "风光"
+  ]
+}

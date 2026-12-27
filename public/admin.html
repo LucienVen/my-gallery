@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>画廊管理</title>
+<link rel="stylesheet" href="admin.css">
+<script src="admin.js" defer></script>
+<header><strong>画廊管理</strong><a href="./" target="_blank" rel="noopener">查看网站 ↗</a><button id="save" disabled>保存并发布</button></header>
+<p role="status">正在读取作品…</p>
+<main hidden>
+<section>
+<h2>首页排版</h2>
+<div id="layouts"></div>
+<details>
+<summary>站名与个人介绍</summary>
+<label>站名<input id="name"></label><label>英文名<input id="latin"></label>
+<label>介绍<textarea rows="4" id="about"></textarea></label>
+</details>
+</section>
+<section>
+<h2>系列</h2>
+<p>每个系列在首页展示一张封面，默认使用系列的第一张作品。空系列不展示。</p><div id="cats"></div>
+<form><input required placeholder="新系列名称" maxlength="40"><button>添加系列</button></form>
+</section>
+<section>
+<h2>作品</h2>
+<div id="upload"><select aria-label="上传到系列"></select><button>＋ 上传照片</button><input type="file" multiple hidden accept="image/jpeg,image/png,image/webp"></div>
+<p>可多选。浏览器会生成 JPEG 展示图和缩略图。保存后更新网站，移除作品会保留存储中的图片。</p>
+<div id="works"></div>
+</section>
+</main>
+</html>

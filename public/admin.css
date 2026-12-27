@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+body{max-width:960px;margin:auto;padding:0 5vw 80px;color:#292923;font:14px/1.7 system-ui;background:#faf9f6}
+header,form,#upload,#layouts,.actions,#cats>div{display:flex;align-items:center;gap:10px}
+header{position:sticky;top:0;padding:22px 0;background:#faf9f6;z-index:1}
+strong{font:22px "Songti SC",serif;letter-spacing:.1em}
+a{margin-left:auto;color:inherit;text-decoration:none;padding:5px}
+button,input,select,textarea{border:1px solid #dad9d5;color:inherit;background:white;font:inherit;padding:7px 11px;border-radius:4px;min-width:0}
+button,summary{cursor:pointer}
+button:hover{border-color:#666}
+button:disabled{opacity:.45;cursor:default}
+#save,.selected,#upload button{background:#303732;color:white}
+section{padding:22px 0 30px;border-top:1px solid #dad9d5}
+h2{font-size:16px;font-weight:500;margin:0 0 16px}
+p,summary{font-size:13px;color:#716e67}
+p[role]{position:sticky;top:84px;background:#faf9f6;margin:0;padding:6px 0 14px;color:#a34c30;z-index:1}
+details{margin-top:18px}
+label{display:grid;margin-top:12px;gap:4px}
+#cats>div{margin-bottom:8px}
+#cats span{min-width:60px;overflow-wrap:anywhere}
+#cats button,.actions button{font-size:13px;padding:4px 10px}
+form{margin-top:15px}
+#layouts{flex-wrap:wrap}
+article{display:grid;grid-template-columns:140px 1fr auto;gap:16px;align-items:center;border-top:1px solid #deded9;padding:18px 0}
+img{width:100%;height:100px;object-fit:contain;background:#eeedea}
+.fields{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}
+@media(max-width:680px){
+body{padding:0 4vw 50px}strong{font-size:17px}header{gap:4px}
+article{grid-template-columns:85px 1fr;gap:9px}.actions{grid-column:2}
+#cats>div{flex-wrap:wrap}button,input,select{padding:6px 8px}
+}
+@media(max-width:680px){
+input,textarea,select{font-size:16px;max-width:100%}
+button,#cats button,.actions button{min-height:40px}
+.fields{grid-template-columns:minmax(0,1fr) 86px}
+article{grid-template-columns:70px minmax(0,1fr)}
+form input,#upload select{flex:1;min-width:0}
+form button,#upload button{flex-shrink:0}
+}
+.fields textarea{grid-column:1/-1;resize:vertical}
+.actions{flex-wrap:wrap;max-width:195px;gap:6px}
+.actions button:disabled:first-child{opacity:1;color:#687962;background:#edf1eb}
+@media(max-width:800px){.actions{grid-column:2;max-width:none}article{grid-template-columns:20% minmax(0,1fr)}}
