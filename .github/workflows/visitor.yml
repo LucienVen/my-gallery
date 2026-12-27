@@ -1,0 +1,55 @@
+name: Publish visitor preview
+on:
+  push:
+    branches: [main]
+    paths:
+      - public/index.html
+      - public/style.css
+      - public/gallery.js
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Exact main commit (40 characters)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visitor-preview
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Require the requested main revision
+        env:
+          EXPECTED: ${{ inputs.commit }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            test "$GITHUB_SHA" = "$EXPECTED"
+          else
+            test "$GITHUB_EVENT_NAME" = push
+          fi
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Verify and stage visitor files
+        run: ./scripts/package-visitor.sh "$RUNNER_TEMP/visitor"
+      - name: Publish a dedicated preview release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/visitor"
+          tag="visitor-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}-$GITHUB_SHA"
+          gh release create "$tag" index.html style.css gallery.js SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "$tag" --notes "Visitor preview from $GITHUB_SHA"
+          echo "Published $tag. ECS activation requires separate verification." >> "$GITHUB_STEP_SUMMARY"

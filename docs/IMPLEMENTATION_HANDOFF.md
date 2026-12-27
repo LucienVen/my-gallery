@@ -67,3 +67,7 @@ Chrome 模拟横屏验证双指缩放、拖动、双击和转屏重置。浏览�
 - ./scripts/check.sh 通过，含 TestWorkflow、5 组 11 张、旧布局和名称、第三张封面、空标题、多段手记、导航去重、空站、错误版本与非法引用、vet、脚本语法和样例资源。Linux ARM64 交叉编译通过。
 - 本机 Docker Desktop 服务端 20.10.22，Compose v2.15.1。首次构建获取镜像元数据返回 403，分别执行 docker pull golang:1.25-alpine 和 docker pull alpine:3.23 后 docker build -q . 通过。临时只读无网络容器内 TestWorkflow 通过。未更改 Docker 设置或启动 Compose 服务。
 - ./scripts/check-sqlite.sh --docker 通过，Mac ARM64 和 Alpine 3.23 ARM64 均完成内存查询。默认 Go 代理超时后使用 GOPROXY=https://goproxy.cn 下载公开依赖，缓存后离线复验通过。未验证其他架构、文件库迁移、真实浏览器或云端。
+
+## 访客预发布准备
+
+已新增 main 访客三文件推送自动预发布工作流及手动补发、Mac 触发和离线校验，见 DEPLOYMENT。项目标准检查和临时目录模拟触发通过。未推送、未触发真实工作流、未部署。下一步由用户自行推送，若只改工作流则手动运行，随后验证预发布附件，再单独审查首次 Nginx 接入及 ECS 受限拉取。保留照片和清单独立管理。

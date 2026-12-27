@@ -27,6 +27,9 @@
 
 | 命令 | 用途 |
 |---|---|
+| `python3 scripts/check-visitor.py` | 离线验证访客包和模拟触发，使用临时目录 |
+| `./scripts/package-visitor.sh /全新绝对路径` | 生成三个访客文件及 SHA256SUMS |
+| `./scripts/publish-visitor.sh` | 主分支访客页面变更推送后自动预发布。此脚本仅供手动补发，默认预演。见[前端预发布](docs/DEPLOYMENT.md#访客前端预发布) |
 | `./scripts/check.sh` | Vue 类型检查、生产构建、Go 测试（含旧服务及 internal/catalog 双版本校验）、vet、前端及原型脚本语法检查和样例资源检查，不启动服务。需要 Go 1.25 和 Node.js，Go 依赖应已缓存或能下载 |
 | `./scripts/check-cloud.sh` | 临时库、模拟 OSS、内存 SFTP、断联及恢复和静态部署白名单检查，不读取 .env |
 | `./scripts/deploy-static.sh "$STAGING_DIR"` | 仅向指定的已有独立暂存目录写入三个访客文件，会替换同名文件，保留 gallery.json |
