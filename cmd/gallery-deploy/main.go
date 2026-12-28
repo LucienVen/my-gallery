@@ -5,6 +5,7 @@ package main
 
 import (
 	"context"
+	"crypto/sha256"
 	"errors"
 	"fmt"
 	"io"
@@ -45,20 +46,9 @@ func activate(dir string, get fetch, v version) error {
 			return errors.New("invalid state or stale version")
 		}
 	}
-	if err := verify(get, v); err != nil {
-		return err
-	}
-	data, err := files(get, v)
+	data, err := verifiedFiles(get, v)
 	if err != nil {
 		return err
-	}
-	// 最后一次读取 main，防止排队期间新提交被旧版本覆盖。
-	var head struct{ Object struct{ SHA string } }
-	if err := metadata(get, "/git/ref/heads/main", &head); err != nil {
-		return err
-	}
-	if head.Object.SHA != v.sha {
-		return errors.New("main advanced")
 	}
 	stage, err := os.MkdirTemp(dir, "before-"+v.tag+"-")
 	if err != nil {
@@ -86,13 +76,27 @@ func main() {
 	unix.Umask(0022)
 	b, err := io.ReadAll(io.LimitReader(os.Stdin, 80))
 	v, e := parse(string(b))
-	if err != nil || e != nil || len(os.Args) != 1 {
+	checkOnly := len(os.Args) == 2 && os.Args[1] == "--check"
+	if err != nil || e != nil || (len(os.Args) != 1 && !checkOnly) {
 		fmt.Fprintln(os.Stderr, "invalid request")
 		os.Exit(2)
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
 	defer cancel()
-	if err := activate(root, download(ctx), v); err != nil {
+	get := download(ctx)
+	// 只读模式供管理员安装前使用，输出摘要供本地基准比对，不进入启用目录。
+	if checkOnly {
+		data, err := verifiedFiles(get, v)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		for _, name := range names {
+			fmt.Printf("%x  %s\n", sha256.Sum256(data[name]), name)
+		}
+		return
+	}
+	if err := activate(root, get, v); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

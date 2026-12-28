@@ -79,6 +79,10 @@
 
 ### 受限通知与启用
 
+管理员预检可将无换行的版本号经标准输入交给 `deploy --check`。它与正式发布复用同一套只读验证，成功输出三个 SHA-256 摘要，不加部署锁、不创建目录、不启用版本。SSH 强制命令和 sudo 规则仍仅允许无参数发布。
+
+源码通过 GitHub Contents API 按完整提交号读取，使用 `Accept: application/vnd.github.raw+json`。API 请求拒绝重定向，Release 附件只允许既定 HTTPS 主机。每个 GET 最多尝试 3 次，间隔 1、2 秒，单次 15 秒，整次校验上限 90 秒。仅对临时网络故障及未指定 Retry-After 的 HTTP 408、500、502、503、504 重试。限流 403/429、证书失败、重定向拒绝和校验不符立即停止。网络错误只报告请求阶段、原始主机、尝试次数和错误类别，避免记录签名地址或响应正文。
+
 - `notify.yml` 仅在仓库变量 `GALLERY_NOTIFY_ENABLED=true` 且本仓库 main 的 visitor.yml 推送或手动运行成功时通知。环境 gallery-preview 仅允许 main，配置 GALLERY_HOST、GALLERY_PORT、GALLERY_HOST_KEY（Ed25519 公钥类型与正文）和 GALLERY_NOTIFY_KEY（独立私钥）。固定主机身份，不签出代码、不执行制品、不轮询。保护 main 与环境权限。
 - `scripts/gallery-notify.sh` 只作为管理员持有的 SSH 强制命令，通知账号仅允许无参数运行固定发布程序，目标身份是无登录权限的 gallery-deploy。编译时以 `-ldflags '-X main.root=绝对前端目录'` 指定唯一目录，必须无链接，父目录及照片清单不可写。程序只从标准输入接受无换行的版本号。
 - `cmd/gallery-deploy` 仅支持 Linux。公开 GitHub API 查询同提交最近十次工作流，复核来源、标签、预发布、四附件、每项 1 MiB 上限、摘要及原始提交字节。拒绝非当前 main，使用目录锁和运行序号、尝试序号防乱序。API 限流、网络异常、并发冲突或 main 前进时停止。先核对 live/.version，再决定是否手动补发最新 main。

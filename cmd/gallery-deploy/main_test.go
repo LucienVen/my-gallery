@@ -31,7 +31,7 @@ func fixture(v version) map[string]string {
 		if name == "SHA256SUMS" {
 			data = sums
 		} else {
-			m["https://raw.githubusercontent.com/"+repo+"/"+v.sha+"/public/"+name] = data
+			m[api+"/contents/public/"+name+"?ref="+v.sha] = data
 			sums += fmt.Sprintf("%x  %s\n", sha256.Sum256([]byte(data)), name)
 		}
 		m["https://github.com/"+repo+"/releases/download/"+v.tag+"/"+name] = data
@@ -89,7 +89,7 @@ func TestDeploy(t *testing.T) {
 		{"/heads/main", sha, "bad"},
 		{"/releases/tags", "style.css", "other.css"},
 		{"/releases/tags", `"size":`, `"size":9999999`},
-		{"raw.githubusercontent.com", "visitor", "xxxxxxx"},
+		{"/contents/public/", "visitor", "xxxxxxx"},
 		{"/download/", "visitor", "xxxxxxx"},
 		{"SHA256SUMS", "index", "other"},
 	} {
