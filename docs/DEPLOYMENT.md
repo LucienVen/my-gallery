@@ -74,5 +74,13 @@
 
    手动补发可在已登录 GitHub CLI 的 Mac 上运行 `./scripts/publish-visitor.sh` 查看目标。确认公开发布后执行 `./scripts/publish-visitor.sh --publish`。要求 main 工作区干净且提交与远端相同。也可在 Actions 的 Publish visitor preview 选择 main 并输入完整提交号。
 3. 工作流检查主分支，手动触发时额外复核提交，随后创建独立预发布版本。标签为 `visitor-运行序号-尝试序号-提交号`。自定义附件仅 index.html、style.css、gallery.js 和 SHA256SUMS。GitHub 自动附带的源码归档不可用作部署包。
-4. 成功仅表示 GitHub 制品已发布。ECS 拉取端尚未接入。接入前必须验证可信发布来源、工作流和提交，限制附件名称、大小及摘要，拒绝旧版本重放。摘要只校验完整性。新版本需独立暂存、保留前版并由管理员确认启用及恢复机制。禁止在服务器执行制品中的程序或把站点内容写权限交给工作流。
+4. 成功仅表示 GitHub 制品已发布。受限通知默认关闭，启用后由独立工作流报告服务器结果。管理员接入及公网验收另行进行。
 5. 独立验收页面三个文件摘要、清单版本与照片、旧站响应。不要把工作流成功或 HTTP 200 单独视为上线成功。
+
+### 受限通知与启用
+
+- `notify.yml` 仅在仓库变量 `GALLERY_NOTIFY_ENABLED=true` 且本仓库 main 的 visitor.yml 推送或手动运行成功时通知。环境 gallery-preview 仅允许 main，配置 GALLERY_HOST、GALLERY_PORT、GALLERY_HOST_KEY（Ed25519 公钥类型与正文）和 GALLERY_NOTIFY_KEY（独立私钥）。固定主机身份，不签出代码、不执行制品、不轮询。保护 main 与环境权限。
+- `scripts/gallery-notify.sh` 只作为管理员持有的 SSH 强制命令，通知账号仅允许无参数运行固定发布程序，目标身份是无登录权限的 gallery-deploy。编译时以 `-ldflags '-X main.root=绝对前端目录'` 指定唯一目录，必须无链接，父目录及照片清单不可写。程序只从标准输入接受无换行的版本号。
+- `cmd/gallery-deploy` 仅支持 Linux。公开 GitHub API 查询同提交最近十次工作流，复核来源、标签、预发布、四附件、每项 1 MiB 上限、摘要及原始提交字节。拒绝非当前 main，使用目录锁和运行序号、尝试序号防乱序。API 限流、网络异常、并发冲突或 main 前进时停止。先核对 live/.version，再决定是否手动补发最新 main。
+- `scripts/gallery.conf` 只在既有 server 内引入。gallery/frontend/live 下三个文件仍映射原 URL，gallery/gallery.json 与 gallery/images 独立只读。首次启用用 RENAME_NOREPLACE，之后 RENAME_EXCHANGE 原子交换目录。before-新标签-随机串 在成功交换后保存前版，未完成的暂存可能残留，按 .version 核实。无自动清理，关注空间。一次 HTTP 请求只读一个版本，跨请求更新需保持资源兼容。
+- 关闭变量仅阻止后续通知。先确认在途任务结束，必要时管理员撤销专用身份。前端恢复采用新提交重新发布已核对的旧内容。共用入口首次切换与恢复单独由管理员操作。
