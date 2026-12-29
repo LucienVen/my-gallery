@@ -4,7 +4,7 @@
 
 ## 从这里开始
 
-**当前阶段：P5 云端接入已完成本地隔离验证，真实隔离联调待单独授权。** 新会话先读 [实现交接](docs/IMPLEMENTATION_HANDOFF.md) 和 [协作说明](AGENTS.md)。以下「运行完整应用」等章节描述已有 Go 版本。生产目标为本机管理、静态站公开浏览，勿把旧版管理服务部署到公网。
+新会话按[协作说明](AGENTS.md)接手。下表按任务查阅，历史记录仅供追溯。生产目标为本机管理、静态站公开浏览，勿把旧版管理服务部署到公网。
 
 | 需要了解 | 入口 |
 |---|---|
@@ -13,7 +13,7 @@
 | 数据边界 | [SQLite 数据库](docs/DATABASE.md) · [管理 API](docs/API.md) · [公开清单](docs/GALLERY_JSON.md) |
 | 运维 | [部署与恢复](docs/DEPLOYMENT.md) |
 | 原型 | [管理后台](admin-prototype.html) · [系列手记 C、D、C+D](series-notes.html) |
-| 历史记录 | [前台基线](docs/HANDOFF.md) · [后台规划](docs/ADMIN_HANDOFF.md) |
+| 历史记录 | [前台基线](docs/archive/HANDOFF.md) · [后台规划](docs/archive/ADMIN_HANDOFF.md) · [阶段验收](docs/archive/IMPLEMENTATION_HANDOFF.md) |
 
 两个独立 HTML 直接用桌面浏览器打开。模拟数据保存在浏览器，不接入正式服务。正式实现和原型分开维护。
 

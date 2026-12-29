@@ -1,6 +1,6 @@
 # 山外个人画廊｜后台设计交接
 
-> 历史阶段记录。最新入口见 [实现交接](IMPLEMENTATION_HANDOFF.md)，后续产品变化以 [产品约定](PRODUCT.md) 和 [决策记录](DECISIONS.md) 为准。
+> 历史阶段记录。当前协作规则见 [项目说明](../../AGENTS.md)，后续产品变化以 [产品约定](../PRODUCT.md) 和 [决策记录](../DECISIONS.md) 为准。
 
 2026-12-27
 
